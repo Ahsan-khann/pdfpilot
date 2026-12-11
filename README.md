@@ -1,79 +1,72 @@
 # PDFPilot
 
-A simple web app for common PDF tasks, built with Python and Streamlit.
+PDFPilot is a web app for common PDF tasks, built with Python and Streamlit.
+
+**Live app:** https://pdfpilot-ahsan.streamlit.app/
 
 Merge, split, compress, and convert PDFs.
 
-## Features
+## What it can do
 
-- **Merge PDFs**: Upload multiple PDFs, merge them into one, and download the result.
-- **Split PDF**: Upload one PDF, enter a page range (for example `1-3, 5`), and download a new PDF with those pages.
-- **PDF to Images**: Convert each PDF page to a PNG image and download all images as a ZIP file.
-- **Images to PDF**: Upload multiple JPG/PNG images and combine them into one PDF.
-- **Compress PDF**: Reduce PDF file size and see the before/after size and percentage saved.
-- **Compress to Target Size**: Upload a PDF or image, enter a target size in KB, and download a smaller version when possible.
-- **CNIC Merger**: Upload front and back ID card images and combine them into a single A4 PDF.
-- **Add Password**: Protect a PDF with a password.
+- **Merge PDFs**: Combine multiple PDF files into one PDF.
+- **Split PDF**: Extract selected pages from a PDF using a page range (for example `1-3, 5`).
+- **PDF to Images**: Convert each PDF page into a PNG image and download them as a ZIP file.
+- **Images to PDF**: Combine JPG/PNG images into one PDF.
+- **Compress PDF**: Reduce PDF file size and show before/after size.
+- **Compress to Target Size**: Try to compress a PDF or image to a target size in KB.
+- **CNIC Merger**: Place front and back ID card images on a single A4 PDF page.
+- **Add Password**: Add password protection to a PDF.
+
+## Tech used
+
+- Python
+- Streamlit
+- pypdf
+- PyMuPDF
+- Pillow
+- img2pdf
 
 ## Project structure
 
 ```text
 pdf-tools/
-├── app.py                  # Main Streamlit app (UI only)
-├── tools/
-│   ├── __init__.py
-│   ├── merge.py            # Merge PDFs logic
-│   ├── split.py            # Split PDF logic
-│   ├── to_images.py        # PDF to images logic
-│   ├── to_pdf.py           # Images to PDF logic
-│   ├── compress.py         # Compress PDF logic
-│   ├── compress_to_target.py  # Compress to a target size logic
-│   ├── cnic_merger.py      # CNIC front/back merge logic
-│   └── protect.py          # Add password logic
+├── app.py                  # Main Streamlit app (UI)
+├── tools/                  # Tool logic (one file per feature)
+│   ├── merge.py
+│   ├── split.py
+│   ├── to_images.py
+│   ├── to_pdf.py
+│   ├── compress.py
+│   ├── compress_to_target.py
+│   ├── cnic_merger.py
+│   └── protect.py
 ├── .streamlit/
-│   └── config.toml         # Streamlit theme/config
-├── .python-version         # Python version for deployment
-├── packages.txt            # System packages for deployment (Linux)
+│   └── config.toml
 ├── requirements.txt
+├── packages.txt
+├── runtime.txt
+├── .python-version
 └── README.md
 ```
 
-## Requirements
-
-- Python 3.10+ (Python 3.12 recommended for deployment)
-- The Python packages listed in `requirements.txt`
-
 ## Run locally
 
-1. Open a terminal and go to the project folder:
+1. Go to the project folder:
 
    ```bash
    cd pdf-tools
    ```
 
-2. (Optional but recommended) Create and activate a virtual environment:
+2. (Optional) Create and activate a virtual environment:
 
-   **Windows (PowerShell):**
+   **Windows (PowerShell)**
 
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    ```
 
-   **macOS / Linux:**
-
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. Install the dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-   If `pip` is blocked on Windows, try:
+3. Install dependencies:
 
    ```powershell
    python -m pip install -r requirements.txt
@@ -81,43 +74,25 @@ pdf-tools/
 
 4. Start the app:
 
-   ```bash
-   streamlit run app.py
-   ```
-
-   If `streamlit` is blocked on Windows, use:
-
    ```powershell
    python -m streamlit run app.py
    ```
 
-Streamlit will open the app in your browser (usually at `http://localhost:8501`).
+The app usually opens at `http://localhost:8501`.
 
-## Deploy (make it usable on mobile and desktop)
+## Deploy
 
-To let anyone use the app without installing Python or packages, deploy it as a web app.
+This app can be deployed on Streamlit Community Cloud.
 
-### Option 1: Streamlit Community Cloud (recommended)
-
-1. Push this project to a GitHub repository.
-2. Go to [Streamlit Community Cloud](https://streamlit.io/cloud) and sign in.
-3. Click **Create app** and select your GitHub repo.
-4. Set:
-   - **Main file path:** `app.py`
-   - **Python version:** `3.12` (recommended)
-5. Deploy the app.
-
-After deployment, Streamlit gives you a public URL that users can open on mobile or desktop.
-
-### Deployment files included
-
-- `requirements.txt` for Python dependencies
-- `.python-version` to pin Python 3.12
-- `packages.txt` for Linux system packages (useful for PyMuPDF)
-- `.streamlit/config.toml` for app theme/settings
+Deployment settings used for this repo:
+- Main file: `app.py`
+- Python version: `3.12` (recommended)
+- Dependencies: `requirements.txt`
+- Extra deployment files: `runtime.txt`, `.python-version`, `packages.txt`, `.streamlit/config.toml`
 
 ## Notes
 
 - Files are processed in memory.
-- Each tool's logic is kept in its own file inside the `tools/` folder to keep the code easy to read and maintain.
-- The app shows clear error messages for common problems like empty uploads, invalid page ranges, or corrupt files.
+- Some features depend on PyMuPDF (`PDF to Images`, `Compress PDF`, and PDF target-size compression).
+- Target-size compression is best-effort and may not always reach the exact size.
+ear error messages for common problems like empty uploads, invalid page ranges, or corrupt files.
