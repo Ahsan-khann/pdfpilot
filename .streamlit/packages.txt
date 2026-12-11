@@ -1,0 +1,4 @@
+# System packages for deployment (Linux).
+# PyMuPDF may need these libraries at runtime on some platforms.
+libgl1
+libglib2.0-0

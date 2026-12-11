@@ -1,0 +1,16 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Streamlit local secrets/config overrides
+.streamlit/secrets.toml
+
+# OS files
+.DS_Store
+Thumbs.db
